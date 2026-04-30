@@ -1,0 +1,44 @@
+# env
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# node
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+.turbo/
+.vercel/
+playwright-report/
+test-results/
+.playwright/
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.pyright/
+.coverage
+htmlcov/
+
+# data caches
+*.parquet
+.cache/
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# fly
+.fly/
+
+
+spec.md 

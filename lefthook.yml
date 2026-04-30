@@ -1,0 +1,19 @@
+# Pre-commit hooks. Per Phase 0 plan, lefthook runs ruff + biome on staged
+# files only. pyright runs in CI, not here — too slow on partial graphs.
+pre-commit:
+  parallel: true
+  commands:
+    biome:
+      glob: "*.{js,jsx,ts,tsx,json,jsonc}"
+      run: pnpm biome check --write --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
+    ruff-check:
+      glob: "*.py"
+      root: "apps/api/"
+      run: uv run ruff check --fix {staged_files}
+      stage_fixed: true
+    ruff-format:
+      glob: "*.py"
+      root: "apps/api/"
+      run: uv run ruff format {staged_files}
+      stage_fixed: true

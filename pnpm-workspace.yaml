@@ -1,0 +1,17 @@
+packages:
+  - "apps/web"
+  - "packages/*"
+
+# Pin dependency versions centrally. Apps reference these via "catalog:".
+catalog:
+  next: ^16.0.0
+  react: ^19.1.0
+  react-dom: ^19.1.0
+  typescript: ^5.7.2
+  "@types/node": ^24.0.0
+  "@types/react": ^19.1.0
+  "@types/react-dom": ^19.1.0
+  zod: ^3.24.1
+  "@biomejs/biome": ^2.0.0
+  vitest: ^3.0.0
+  "@playwright/test": ^1.49.1
