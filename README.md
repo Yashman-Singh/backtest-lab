@@ -1,10 +1,14 @@
 # Backtest Lab
 
+[![Lint](https://github.com/Yashman-Singh/backtest-lab/actions/workflows/lint.yml/badge.svg)](https://github.com/Yashman-Singh/backtest-lab/actions/workflows/lint.yml)
+[![Test](https://github.com/Yashman-Singh/backtest-lab/actions/workflows/test.yml/badge.svg)](https://github.com/Yashman-Singh/backtest-lab/actions/workflows/test.yml)
+
 > Describe a trading strategy in plain English. Get a properly rigorous backtest with full
 > drawdown, walk-forward, and overfitting analysis. The LLM translates and explains; it
 > never picks trades.
 
-This is the scaffolding commit. Full README ships in Phase 6 — see [spec.md §13](spec.md).
+This is the scaffolding commit. The full README — pitch, architecture diagram, known biases,
+demo link — ships once Phase 6 lands.
 
 ## Stack
 
@@ -14,7 +18,7 @@ This is the scaffolding commit. Full README ships in Phase 6 — see [spec.md §
 
 ## Quick start
 
-Prereqs: `node 20`, `python 3.12`, plus `uv`, `pnpm`, `just`, `lefthook` on `$PATH`.
+Prereqs: `node 24`, `python 3.12`, plus `uv`, `pnpm`, `just`, `lefthook` on `$PATH`.
 
 ```bash
 just install     # pnpm install + uv sync + lefthook install
@@ -42,9 +46,7 @@ backtest-lab/
 ├── justfile
 ├── biome.json
 ├── lefthook.yml
-├── pnpm-workspace.yaml
-└── spec.md         # authoritative product spec
+└── pnpm-workspace.yaml
 ```
 
-See [spec.md](spec.md) for the full product spec and [docs/decisions.md](docs/decisions.md)
-for architecture decisions made during the build.
+See [docs/decisions.md](docs/decisions.md) for architecture decisions made during the build.

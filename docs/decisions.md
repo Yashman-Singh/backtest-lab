@@ -12,12 +12,10 @@ supersede them with a new one.
 route handlers (`app/api/.../route.ts`). Request/response shapes are validated
 at the boundary with Zod schemas from `packages/schema`. No tRPC.
 
-**Why.** [spec.md §3.1](../spec.md) diagram mentions tRPC, but [§9.1](../spec.md)
-lists conventional REST routes and [CLAUDE.md](../CLAUDE.md) treats route
-handlers as the contract. Two Next ↔ FastAPI endpoints don't justify a tRPC
-build step; `packages/schema` already provides typed boundaries via shared Zod.
-Keeping the surface minimal also makes the deferred internal/`X-Internal-Auth`
-header validation easier to reason about.
+**Why.** Two Next ↔ FastAPI endpoints don't justify a tRPC build step;
+`packages/schema` already provides typed boundaries via shared Zod. Keeping
+the surface minimal also makes the deferred internal/`X-Internal-Auth` header
+validation easier to reason about.
 
 **Revisit when.** The web app starts calling more than ~6 distinct backend
 operations directly, OR we need typed subscriptions/streams the SSE proxy
@@ -34,9 +32,9 @@ service-role key.
 
 **Why.** Clerk's drop-in components save UI time and the JWT-template-into-
 Supabase-RLS integration is a stronger portfolio signal than rolling auth from
-scratch. [spec.md §3.2](../spec.md) flagged Supabase Auth as an alternative;
-[§8](../spec.md) and [CLAUDE.md](../CLAUDE.md) both already assume Clerk, so
-divergence would have been a footgun.
+scratch. Supabase Auth was the alternative considered; the rest of the system
+design already presumed Clerk's JWT model, so divergence would have been a
+footgun.
 
 **Revisit when.** Clerk's free tier (10K MAUs) is no longer sufficient, OR we
 need server-to-server auth flows Clerk doesn't model well.
@@ -76,10 +74,11 @@ header to the env-configured secret in constant time and returns a bare HTTP 401
 on any mismatch — no body, no distinguishing missing-vs-wrong. Secret is
 generated via `openssl rand -hex 32` and rotated by re-deploying both sides.
 
-**Why.** [spec.md §9.2](../spec.md) suggests "Cloudflare Tunnel or shared-secret
-on the same VPC" — but Vercel and Fly are not on the same VPC. A shared secret
-is the simplest defensible boundary for a portfolio app, and the bare-401
-response avoids leaking timing or content signals about the misconfiguration.
+**Why.** The two viable options were Cloudflare Tunnel and a shared-secret
+header on a common VPC — but Vercel and Fly are not on the same VPC, ruling
+the second variant out. A shared secret over HTTPS is the simplest defensible
+boundary for a portfolio app, and the bare-401 response avoids leaking timing
+or content signals about the misconfiguration.
 
 **Revisit when.** Fly Machines private networking integrates with Vercel
 egress, OR we add a third caller (e.g., a separate worker) and key rotation
