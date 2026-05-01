@@ -11,6 +11,14 @@ dependencies = [
     "structlog>=24.4,<26.0",
     "httpx>=0.28,<1.0",
     "python-dotenv>=1.0,<2.0",
+    "anthropic>=0.40,<1.0",
+    "pandas>=2.2,<3.0",
+    "numpy>=1.26,<2.0",
+    "pyarrow>=18.0,<22.0",
+    "vectorbt>=0.26,<1.0",
+    "yfinance>=0.2.50,<1.0",
+    "fredapi>=0.5.2,<1.0",
+    "upstash-redis>=1.2,<2.0",
 ]
 
 [dependency-groups]
@@ -50,6 +58,14 @@ include = ["app", "tests"]
 exclude = ["**/.venv", "**/__pycache__"]
 reportMissingImports = "error"
 reportMissingTypeStubs = false
+# pandas, numpy, vectorbt, yfinance ship incomplete stubs. Suppressing the
+# "Unknown*" reports keeps strict mode useful (real type bugs still fail)
+# without drowning the signal in library-stub noise.
+reportUnknownMemberType = false
+reportUnknownArgumentType = false
+reportUnknownVariableType = false
+reportUnknownParameterType = false
+reportUnknownLambdaType = false
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

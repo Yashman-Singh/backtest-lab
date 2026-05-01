@@ -1,0 +1,28 @@
+{
+  "spec": {
+    "name": "SPY 50/200 SMA crossover",
+    "family": "moving_average_crossover",
+    "universe": ["SPY"],
+    "entry_conditions": [
+      {
+        "type": "crossover",
+        "left": { "name": "sma", "window": 50 },
+        "right": { "name": "sma", "window": 200 }
+      }
+    ],
+    "exit_conditions": [
+      {
+        "type": "crossunder",
+        "left": { "name": "sma", "window": 50 },
+        "right": { "name": "sma", "window": 200 }
+      }
+    ],
+    "position_sizing": "equal_weight",
+    "rebalance": "daily"
+  },
+  "start_date": "2018-01-01",
+  "end_date": "2024-12-31",
+  "initial_capital": 100000.0,
+  "transaction_cost_bps": 5,
+  "slippage_bps": 2
+}
